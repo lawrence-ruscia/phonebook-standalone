@@ -60,7 +60,7 @@ app.post('/api/persons', (req, res) => {
 
   phonebook.push(personInfo);
 
-  return res.sendStatus(204);
+  return res.json(personInfo);
 });
 
 app.delete('/api/persons/:id', (req, res) => {

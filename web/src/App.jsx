@@ -19,9 +19,11 @@ const App = () => {
     });
   }, []);
 
-  const filteredPersons = persons.filter((p) =>
-    p.name.toLowerCase().startsWith(search.toLowerCase()),
-  );
+  const filteredPersons =
+    search.length > 0 &&
+    persons.filter((p) =>
+      p.name.toLowerCase().startsWith(search.toLowerCase()),
+    );
 
   const handleNameChange = (e) => {
     setNewName(e.target.value);
@@ -33,6 +35,14 @@ const App = () => {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
+
+    if (newName.trim() === '') {
+      return setMessage({ type: 'error', text: `Name is required.` });
+    }
+
+    if (newNumber.trim() === '') {
+      return setMessage({ type: 'error', text: `Number is required.` });
+    }
 
     const existingInfo = persons.find((p) => p.name === newName);
 
@@ -132,7 +142,10 @@ const App = () => {
       />
 
       <h3>Numbers</h3>
-      <Persons persons={filteredPersons} onDelete={handleDelete} />
+      <Persons
+        persons={search.length > 0 ? filteredPersons : persons}
+        onDelete={handleDelete}
+      />
     </div>
   );
 };
