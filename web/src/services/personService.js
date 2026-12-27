@@ -1,6 +1,6 @@
 import rawAxios from 'axios';
 
-const baseURL = 'http://localhost:3001/api';
+const baseURL = '/api';
 const axios = rawAxios.create({ baseURL });
 
 const getPersons = () => {
